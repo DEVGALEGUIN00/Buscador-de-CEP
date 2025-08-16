@@ -1,0 +1,7 @@
+{
+  "name": "busca-cep",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
