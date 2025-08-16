@@ -1,20 +1,28 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Buscar CEP</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="floating">Digite o CEP</ion-label>
+    <ion-input [(ngModel)]="cep" maxlength="8" inputmode="numeric"></ion-input>
+  </ion-item>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <ion-button expand="block" (click)="buscarCep()">Buscar</ion-button>
+
+  <div *ngIf="dadosCep">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Endereço Encontrado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Logradouro:</strong> {{ dadosCep.logradouro }}</p>
+        <p><strong>Bairro:</strong> {{ dadosCep.bairro }}</p>
+        <p><strong>Cidade:</strong> {{ dadosCep.localidade }}</p>
+        <p><strong>Estado:</strong> {{ dadosCep.uf }}</p>
+      </ion-card-content>
+    </ion-card>
   </div>
 </ion-content>
